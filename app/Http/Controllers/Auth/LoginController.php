@@ -71,7 +71,7 @@ class LoginController extends Controller
             return redirect('/')->with('error', 'Sesi login tidak valid. Silakan coba masuk kembali.');
         }
 
-        $response = Http::withoutVerifying()->asForm()->post(env('APP_URL_SPLP') . '/oauth/token', [
+        $response = Http::withoutVerifying()->asForm()->post(env('APP_URL_SSO') . '/oauth/token', [
             'grant_type' => 'authorization_code',
             'client_id' => env('OAUTH_CLIENT_ID'),
             'client_secret' => env('OAUTH_CLIENT_SECRET'),
@@ -83,7 +83,7 @@ class LoginController extends Controller
             return redirect('/')->with('error', 'Gagal mengambil token SSO. Silakan coba lagi.');
         }
 
-        $request->session()->put($response->json());
+        $request->session()->put('access_token', $response->json());
 
         return redirect()->route('users.profile');
     }
@@ -97,8 +97,9 @@ class LoginController extends Controller
         }
 
         $response = Http::withoutVerifying()->withHeaders([
-            'auth' => 'Bearer ' . $accessToken,
-        ])->get(env('APP_URL_SPLP') . '/api/user');
+            'Authorization' => 'Bearer ' . $accessToken,
+            'Accept' => 'application/json',
+        ])->get(env('APP_URL_SSO') . '/api/user');
 
         if (! $response->successful()) {
             return redirect('/')->with('error', 'Gagal mengambil profil pengguna dari SSO.');
@@ -161,7 +162,7 @@ class LoginController extends Controller
 
         try {
             $response = Http::withoutVerifying()->withHeaders([
-                'auth' => 'Bearer ' . $accessToken,
+                'Authorization' => 'Bearer ' . $accessToken,
             ])->get(env('APP_URL_SPLP') . '/api/logmeout');
 
             return $response;
