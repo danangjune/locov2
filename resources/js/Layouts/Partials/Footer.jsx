@@ -8,7 +8,7 @@ const fallbackFooter = {
     description:
         "PECUT adalah portal layanan digital Pemerintah Kota Kediri untuk memudahkan masyarakat, ASN, dan perangkat daerah menemukan layanan digital dalam satu pintu.",
     copyright:
-        "© 2026 PECUT Kota Kediri. Portal layanan digital satu pintu Pemerintah Kota Kediri.",
+        "© 2026 PECUT Kota Kediri - Dinas Komunikasi dan Informatika Kota Kediri. All rights reserved.",
     bottom_text: "PECUT · Portal Efisien Cepat Mudah Terpadu",
     groups: [],
 };
