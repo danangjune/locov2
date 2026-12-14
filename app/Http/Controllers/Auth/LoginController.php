@@ -83,7 +83,7 @@ class LoginController extends Controller
             return redirect('/')->with('error', 'Gagal mengambil token SSO. Silakan coba lagi.');
         }
 
-        $request->session()->put('access_token', $response->json());
+        $request->session()->put($response->json());
 
         return redirect()->route('users.profile');
     }
@@ -163,7 +163,7 @@ class LoginController extends Controller
         try {
             $response = Http::withoutVerifying()->withHeaders([
                 'Authorization' => 'Bearer ' . $accessToken,
-            ])->get(env('APP_URL_SPLP') . '/api/logmeout');
+            ])->get(env('APP_URL_SSO') . '/api/logmeout');
 
             return $response;
         } catch (\Throwable $th) {
