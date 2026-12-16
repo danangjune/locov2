@@ -57,7 +57,7 @@ export default function AppFilter({ filter = {}, data = {} }) {
     };
 
     return (
-        <aside className="h-fit rounded-[2rem] border border-sky-100 bg-white p-4 shadow-sm shadow-sky-100 lg:sticky lg:top-24">
+        <aside className="h-fit rounded-[2rem] border border-sky-100 bg-white p-4 shadow-sm shadow-sky-100 lg:sticky lg:top-24 z-20">
             <div className="mb-4 flex items-center justify-between">
                 <p className="flex items-center gap-2 text-sm font-black text-slate-900">
                     <SlidersHorizontal className="h-4 w-4" /> Filter Aplikasi
